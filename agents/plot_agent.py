@@ -1,32 +1,33 @@
 from llm import LLMClient
 
-class PlotAgent :
+
+class PlotAgent:
 
     def __init__(self):
-       self.proposal_prompt =(
-       "You are a plot development agent. "
-       "Propose one event for the story in no more than three sentences. "
-       "Do not explain your reasoning")
-       self.llm = LLMClient()
+        self.llm = LLMClient()
 
-    def propose (self, story_state):
-        return self.llm.generate(self.proposal_prompt, story_state)
+    def propose(self, story_state):
+        prompt = (
+            "You are a plot development agent. "
+            "Propose one event that advances the existing story. "
+            "Use no more than three sentences. "
+            "Do not explain your reasoning."
+        )
 
-    def evaluate(self,proposal,story_state):
-        pass
+        return self.llm.generate(prompt, story_state)
 
+    def evaluate(self, proposal, story_state):
+        prompt = (
+            "You are a plot development agent. "
+            "Evaluate the proposed contribution based on "
+            "plot consistency, pacing and progression. "
+            "Identify problems and suggest improvements. "
+            "Be concise."
+        )
 
+        context = (
+            f"Current story:\n{story_state}\n\n"
+            f"Proposal:\n{proposal}"
+        )
 
-
-
-
-    
-    def initialise_plot(self):
-        pass
-    def summarise_plot(self):
-        pass
-    def get_storyState(self):
-        pass
-
-
-
+        return self.llm.generate(prompt, context)
