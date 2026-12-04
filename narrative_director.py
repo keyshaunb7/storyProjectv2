@@ -12,10 +12,16 @@ class NarrativeDirector:
         proposals = []
 
         for agent in self.agents:
+            name = type(agent).__name__
+
+            print(f"{name} generating proposal", flush=True)
+
             proposal = agent.propose(str(self.story_state))
 
             if proposal and proposal.strip():
                 proposals.append((agent, proposal))
+
+                print(f"{name} proposal: {proposal}", flush=True)
 
         return proposals
 
@@ -26,12 +32,30 @@ class NarrativeDirector:
             for agent in self.agents:
 
                 if agent is not proposer:
+
+                    evaluator = type(agent).__name__
+                    author = type(proposer).__name__
+
+                    print(
+                        f"{evaluator} evaluating {author}",
+                        flush=True
+                    )
+
                     evaluation = agent.evaluate(
                         proposal,
                         str(self.story_state)
                     )
 
-                    evaluations.append(evaluation)
+                    if evaluation and evaluation.strip():
+                        evaluations.append(
+                            f"{evaluator} evaluating {author}: "
+                            f"{evaluation}"
+                        )
+
+                        print(
+                            f"{evaluator} feedback: {evaluation}",
+                            flush=True
+                        )
 
         return evaluations
 
@@ -57,6 +81,8 @@ class NarrativeDirector:
         for evaluation in evaluations:
             context += f"{evaluation}\n"
 
+        print("NarrativeDirector refining story", flush=True)
+
         return self.llm.generate(prompt, context)
 
     def progress_story(self):
@@ -71,3 +97,5 @@ class NarrativeDirector:
 
         if event and event.strip():
             self.story_state.events.append(event)
+
+            print(f"Final contribution: {event}", flush=True)

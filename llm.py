@@ -10,7 +10,7 @@ class LLMClient:
             model=self.model,
             think=False,
             options={
-                "num_predict": 150
+                "num_predict":300 
             },
             messages=[
                 {"role": "system", "content": system_prompt},
