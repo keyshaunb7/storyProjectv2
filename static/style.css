@@ -1,0 +1,50 @@
+body {
+    font:16px system-ui;
+    background:#f1f5f9;
+    color:#172033;
+    margin:0
+}
+
+main {
+    max-width:800px;
+    margin:40px auto;
+    padding:24px;
+    background:white;
+    border-radius:16px
+}
+
+input,select,textarea,button {
+    font:inherit;
+    padding:10px;
+    margin:6px 0;
+    box-sizing:border-box
+}
+
+textarea,select {
+    width:100%
+}
+
+button {
+    background:#244c83;
+    color:white;
+    border:0;
+    border-radius:6px;
+    cursor:pointer
+}
+
+article {
+    white-space:pre-wrap;
+    background:#f1f5f9;
+    padding:24px;
+    min-height:120px;
+    border-radius:8px
+}
+
+small {
+    color:#475569
+}
+
+li {
+    margin:8px 0
+}
+
