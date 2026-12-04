@@ -12,16 +12,39 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
+
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  model-setup:
+    image: ollama/ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "qwen3:1.7b"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
   api:
     build: .
     ports: ["8000:8000"]
     environment:
       DATABASE_URL: postgresql://storyproject:localdev@db:5432/storyproject
-      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      OLLAMA_HOST: http://ollama:11434
+      LLM_MODEL: qwen3:1.7b
     depends_on:
       db:
         condition: service_healthy
+      model-setup:
+        condition: service_completed_successfully
+
 volumes:
   data:
+  ollama_data:
